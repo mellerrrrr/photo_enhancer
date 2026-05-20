@@ -1,0 +1,34 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE files
+.idea/
+.vscode/
+
+# SQLite Database
+*.db
+*.sqlite3
+
+# Large model weights / models
+src/gfpgan/weights/
+src/backend/gfpgan/
+gfpgan/weights/
+*.pth
+*.onnx
+
+# Temporary uploads / directories
+temp_uploads/
+src/enhanced_images/
+enhanced_images/
+
+# System files
+.DS_Store
+Thumbs.db

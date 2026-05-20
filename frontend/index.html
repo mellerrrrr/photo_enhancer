@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Улучшение Фото | Premium Photo Enhancer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Photo <span class="highlight">Enhancer</span></h1>
+            <p>Улучшайте качество ваших фотографий с помощью передовых алгоритмов</p>
+        </header>
+
+        <main>
+            <div id="upload-section" class="card fade-in">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>Загрузите фото</h2>
+                    <p>Перетащите изображение сюда или кликните для выбора</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <button class="btn primary-btn" onclick="document.getElementById('file-input').click()">Выбрать файл</button>
+                </div>
+            </div>
+
+            <div id="loading-section" class="card hidden">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <h2>Идет обработка...</h2>
+                    <p>Это может занять некоторое время, мы улучшаем детали лица и повышаем разрешение.</p>
+                </div>
+            </div>
+
+            <div id="result-section" class="card hidden">
+                <div class="tools-header">
+                    <h2>Готово!</h2>
+                    <span id="processing-time" class="badge"></span>
+                </div>
+                
+                <div class="comparison-container">
+                    <div class="image-comparison" id="image-comparison">
+                        <img id="image-after" src="" alt="После (улучшенное)">
+                        <img id="image-before" src="" alt="До (оригинал)">
+                        <div class="slider-handle" id="slider-handle">
+                            <div class="slider-line"></div>
+                            <div class="slider-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <input type="range" class="slider" id="slider" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn secondary-btn" id="btn-reset">Загрузить еще</button>
+                    <a id="btn-download" class="btn primary-btn download-btn" href="#" download>
+                        Скачать результат
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div id="error-section" class="card hidden">
+                <div class="error-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <h2>Произошла ошибка</h2>
+                    <p id="error-message">Не удалось обработать фотографию.</p>
+                    <button class="btn secondary-btn" id="btn-error-reset">Попробовать снова</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
